@@ -1,4 +1,4 @@
-**Java 8 - Removal of PermGen **
+**Java 8 - Removal of PermGen**
 
 **PermGen** - TODO
 
