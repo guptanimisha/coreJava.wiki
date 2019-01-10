@@ -14,9 +14,9 @@ JVM has three subsystems:
 dynamic class loading functionality is handled. Loads, links and initialises the class file when it refers class at runtime (first time only, not at compile time).
 
 a) loading - class loaded by this component.
-1. Bootstrap class loader - responsible for loading classes from bootstrap classpath i.e. rt.jar
-2. Extension class loader - responsible for loading classes which are inside the ext folder (i.e. jre/lib)
-3. Application class loader - responsible for loading application level classpath and path mentioned in env. variables.
+1. Bootstrap class loader - loads classes from bootstrap classpath i.e. rt.jar
+2. Extension class loader - loads classes which are inside the ext folder (i.e. jre/lib)
+3. Application class loader - loads classes which are at application level, classpath and path mentioned in env. variables.
 Classloaders follow Delegation Hierarchy Algorithm for loading class files.
 
 b) linking - 
@@ -31,7 +31,8 @@ c) initialization - final phase of class loading, all static variables will assi
 1. Method Area - all the class level data stored here, including static variables. one method area per JVM. Shared resource.
 2. Heap Area - all objects and corresponding instance variables and array stored here. one heap area per JVM. 
 Note - method area and heap areas memory is shared, hence not thread safe.
-
+3. Stack Area - separate runtime stack created for every thread. one entry is made in stack memory for every method call (stack frame). all local variables are created in stack memory. thread-safe since it is not a shared resource. 
+  frame is divided into three entities - local variable array, operand stack, frame data.
 
 
 
